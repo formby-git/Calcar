@@ -24,8 +24,8 @@ const car = await getCarByRegistration(registration, apiKey);
         <!-- Content Wrapper -->
         <div class="max-w-7xl mx-auto px-4 mt-8">
             {car ? (
-                <!-- Components listen for car-loaded event, so we pass the car data and emit it -->
                 <div id="analysis-container">
+                    {/* Components listen for car-loaded event, so we pass the car data and emit it */}
                     <VehicleCard />
                     <TCOCalculator />
                 </div>

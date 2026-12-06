@@ -198,3 +198,13 @@ A Total Cost of Ownership (TCO) calculator for cars in the UK. Users enter a reg
 - **Deferred indefinitely:** Astro 7 / adapter 14 / Vite 8 (still alpha/beta, would break the custom `bundle-worker` esbuild step)
 - **Verification:** `npm run build` green, `_worker.js` bundles at 653.4 KB, `dist/server/entry.mjs` + `dist/client/_worker.js` structure unchanged, scripts typecheck clean against csv-parse v7.
 - **Security:** 8 transitive vulns remain (esbuild Windows-only dev server, yaml in language-server) — all dev-only, not exploitable in Cloudflare runtime; `npm audit fix --force` would require breaking downgrades (Astro 5.x, check 0.9.2).
+
+### 2026-12-06: Phase 2 Dependency Upgrades (Astro 7)
+**Request:** Upgrade all deps to latest, including majors, and clear `npm audit`.
+
+**Changes made:**
+- **astro** 6.4.8 → 7.4.14 (major) and **@astrojs/cloudflare** 13.7.0 → 14.4.10 (major). Fixes the critical `astro` advisory; `npm audit` now reports 0 vulnerabilities (was 24).
+- **typescript** 5.9.3 → 6.0.3 (major). TypeScript 7 is blocked: `@astrojs/check` peers on `^5 || ^6`.
+- **tailwindcss** / **@tailwindcss/vite** 4.3.1 → 4.3.5, **chart.js** 4.5.1 → 4.6.2, **csv-parse** 7.0.0 → 7.0.3, **@astrojs/check** 0.9.9 → 0.9.12, **@types/node** 26.0.0 → 26.6.11.
+- **Astro 7 compiler is stricter:** HTML comments (`<!-- -->`) inside `{expr ? (...) : (...)}` branches are now a compile error (use `{/* */}` inside an element instead). It also rejects malformed markup, which exposed a duplicated `<div id="market-data-missing"` opening tag in `MarketMetadata.astro`.
+- **Verification:** `npm run build` green; adapter v14 still emits `dist/server/entry.mjs`, so the custom `bundle-worker` step works unchanged (`_worker.js` 492.9 KB). `astro preview` (workerd) serves `/`, `/curves` and `/analyse/gb/<reg>` correctly. The only `astro check` error (`cloudflare:workers` types) was already there before this upgrade.
